@@ -1,0 +1,11 @@
+build/
+.gradle/
+.idea/
+local.properties
+__pycache__/
+*.apk
+kunci.properties
+*.p12
+*.jks
+!alat/kunci-uji.jks
+app/src/main/assets/

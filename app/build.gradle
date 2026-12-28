@@ -1,0 +1,32 @@
+plugins { id 'com.android.application' }
+
+def kunci = new Properties()
+def berkas = rootProject.file('kunci.properties')
+if (berkas.exists()) berkas.withInputStream { kunci.load(it) }
+
+android {
+    namespace 'id.dempo.kids'
+    compileSdk 34
+    defaultConfig {
+        applicationId 'id.dempo.kids'
+        minSdk 21
+        targetSdk 34
+        versionCode((project.findProperty('NOMOR_UJI') ?: VERSI_KODE).toInteger())
+        versionName VERSI_NAMA
+    }
+    signingConfigs {
+        // Kunci uji sengaja terbuka. Versi rilis memakai kunci pribadi dari kunci.properties.
+        uji { storeFile rootProject.file('alat/kunci-uji.jks'); storePassword 'kebunuji'; keyAlias 'uji'; keyPassword 'kebunuji' }
+        if (berkas.exists()) rilis { storeFile rootProject.file(kunci['berkas']); storePassword kunci['sandi']; keyAlias kunci['alias']; keyPassword kunci['sandiKunci'] }
+    }
+    buildTypes {
+        debug { applicationIdSuffix '.uji'; versionNameSuffix '-uji'; signingConfig signingConfigs.uji }
+        release { minifyEnabled false; if (berkas.exists()) signingConfig signingConfigs.rilis }
+    }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_1_8; targetCompatibility JavaVersion.VERSION_1_8 }
+    lint { checkReleaseBuilds false }
+}
+
+// Tampilan dirakit dari web/ setiap kali aplikasi dibuat.
+tasks.register('rakit', Exec) { workingDir rootProject.projectDir; commandLine 'python3', 'alat/rakit.py' }
+preBuild.dependsOn 'rakit'
