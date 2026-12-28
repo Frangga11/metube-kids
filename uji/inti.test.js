@@ -41,6 +41,7 @@ t('tautan', () => {
   for (const x of ['https://youtube.com/shorts/abcdefghijk', 'https://youtube.com.jahat.id/@a', 'https://www.youtube.com/watch?list=RDabcdefghijk', '', 'halo']) a.ok(u(x).salah, x);
 });
 t('kanal bawaan unik dan sah', () => { a.equal(new Set(I.KANAL.map(k => k.id)).size, I.KANAL.length); I.KANAL.forEach(k => { a.match(k.id, /^UC[\w-]{22}$/); a.ok(I.KATEGORI[k.kat]); }); [0, 1, 2].forEach(u => a.ok(I.kanalAwal(u).filter(k => k.tampil).length >= 5)); });
+t('kanal bawaan baru masuk ke pemasangan lama tanpa mengubah pilihan', () => { const l = I.kanalAwal(1).slice(0, 21); l[0].tampil = false; l.push({ id: 'PLx', nama: 'x', kat: 'lagu', sendiri: true, tampil: true }); const b = I.lengkapi(l, 1); a.equal(I.KANAL.length, 30); a.equal(b.length, 31); a.equal(b[0].tampil, false); a.equal(I.lengkapi(b, 1).length, 31); });
 t('laporan', () => { const r = {}; I.catat(r, 'h1', { id: 'a', judul: 'A' }, { id: 'k', kat: 'iman' }, 5, kini); I.catat(r, 'h1', { id: 'a', judul: 'A' }, { id: 'k', kat: 'iman' }, 5, kini + 5000); a.equal(r.isi.length, 1); a.equal(r.hari.h1.kat.iman, 10); });
 
 const xml = '<?xml version="1.0"?><feed xmlns:yt="x"><title>Videos</title><author><name>Riko &amp; Kawan</name></author><entry><yt:videoId>abcdefghijk</yt:videoId><title>Ayo &quot;Jujur&quot;</title><published>2026-08-21T09:00:06+00:00</published></entry></feed>';

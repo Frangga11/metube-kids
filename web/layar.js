@@ -14,6 +14,7 @@ const Tv0 = window.Tv0 = (function () {
   // ---- Simpanan ----
   let S = Object.assign(I.setelanAwal(), urai(baca('s'), {})), W = I.segarkan(urai(baca('w'), null), kini()), R = urai(baca('r'), {}), P = urai(baca('p'), {});
   const simpanS = () => tulis('s', JSON.stringify(S)), simpanW = () => tulis('w', JSON.stringify(W)), simpanR = () => tulis('r', JSON.stringify(R)), simpanP = () => tulis('p', JSON.stringify(P));
+  if (S.siap) { const n = S.kanal.length; S.kanal = I.lengkapi(S.kanal, S.usia); if (S.kanal.length !== n) simpanS(); }
   const waktu = () => W = I.segarkan(W, kini());
 
   // ---- Internet lewat Android ----
@@ -333,7 +334,7 @@ const Tv0 = window.Tv0 = (function () {
       case 'kata': S.kata = kata(r.kata); pil = {}; simpanS(); return beres('Kata terlarang disimpan.');
       case 'kunci': { const k = String(r.kunci || '').trim(); if (!k) { S.kunci = ''; simpanS(); return beres('Kunci API dilepas.'); } if (!/^[\w-]{30,60}$/.test(k)) return jawab({ salah: 'Bentuk kuncinya tidak sesuai. Salin utuh dari Google Cloud.' }); return sumber.cekKunci(k).then(b => { if (!b) return jawab({ salah: 'YouTube menolak kunci ini. Pastikan YouTube Data API v3 sudah diaktifkan.' }); S.kunci = k; simpanS(); muatSemua(true); beres('Kunci API berfungsi. Saringan durasi dan tanda anak sekarang aktif.'); }); }
       case 'cadang': { const c = Object.assign({}, S); delete c.kunci; return jawab({ ok: true, berkas: { aplikasi: 'metube-kids', versi: 1, setelan: c } }); }
-      case 'pulih': { const b = r.berkas, d = I.setelanAwal(); if (!b || b.aplikasi !== 'metube-kids' || !b.setelan || !Array.isArray(b.setelan.kanal)) return jawab({ salah: 'Itu bukan berkas cadangan aplikasi ini.' }); const z = b.setelan; Object.keys(d).forEach(n => { if (n !== 'kunci' && typeof z[n] === typeof d[n] && Array.isArray(z[n]) === Array.isArray(d[n])) d[n] = z[n]; }); d.kunci = S.kunci; d.siap = d.setuju = true; d.kanal = d.kanal.filter(k => k && /^(UC[\w-]{22}|[\w-]{12,64}|pilihan)$/.test(k.id) && I.KATEGORI[k.kat]).map(k => ({ id: k.id, nama: String(k.nama).slice(0, 90), kat: k.kat, tampil: !!k.tampil, sendiri: !!k.sendiri, asli: k.asli })); d.video = (Array.isArray(z.video) ? z.video : []).filter(v => v && /^[\w-]{11}$/.test(v.id)); S = d; pil = {}; simpanS(); muatSemua(); return beres('Pengaturan dipulihkan.'); }
+      case 'pulih': { const b = r.berkas, d = I.setelanAwal(); if (!b || b.aplikasi !== 'metube-kids' || !b.setelan || !Array.isArray(b.setelan.kanal)) return jawab({ salah: 'Itu bukan berkas cadangan aplikasi ini.' }); const z = b.setelan; Object.keys(d).forEach(n => { if (n !== 'kunci' && typeof z[n] === typeof d[n] && Array.isArray(z[n]) === Array.isArray(d[n])) d[n] = z[n]; }); d.kunci = S.kunci; d.siap = d.setuju = true; d.kanal = I.lengkapi(d.kanal, d.usia).filter(k => k && /^(UC[\w-]{22}|[\w-]{12,64}|pilihan)$/.test(k.id) && I.KATEGORI[k.kat]).map(k => ({ id: k.id, nama: String(k.nama).slice(0, 90), kat: k.kat, tampil: !!k.tampil, sendiri: !!k.sendiri, asli: k.asli })); d.video = (Array.isArray(z.video) ? z.video : []).filter(v => v && /^[\w-]{11}$/.test(v.id)); S = d; pil = {}; simpanS(); muatSemua(); return beres('Pengaturan dipulihkan.'); }
       default: return jawab({ salah: 'Perintah tidak dikenal.' });
     }
   }

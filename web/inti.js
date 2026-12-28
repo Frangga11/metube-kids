@@ -25,13 +25,22 @@
     ['UaZwCnn6Z-16BmkKngSs0g', 'Tayo', 'cerita', '01'],
     ['4aA3ynqA-96tIFzyx3SRZg', 'Robocar Poli', 'cerita', '01'],
     ['aMrqakJglh9VQItR50pQwA', 'Dongeng Kita', 'cerita', '12'],
+    ['MTkiQTmwbAqZtUDpyXqs2A', 'Kastari Sentra', 'cerita', '01'],
+    ['7GZguUCh8gdEs-VKhWqkWA', 'Riri', 'cerita', '01'],
+    ['7YHMGElI5sFPtx4fW19pvA', 'Uwa and Friends', 'cerita', '01'],
+    ['nImJ6VETEXrs7I6XANukGQ', 'Super Wings', 'cerita', '01'],
+    ['6aqjgudZf5zpVx9-58SvDg', 'Polisi Labrador', 'cerita', '01'],
     ['dd9POu1PHwW7k8oiuWPweQ', 'Kinderflix', 'belajar', '01'],
     ['oYh-X5duMgdW9-Y_EMtujg', 'JunyTony', 'belajar', '01'],
     ['Tu0mh8zi8kb5V_9E1y2FCQ', 'Shimajiro', 'belajar', '0'],
     ['ThGxJL5WSueW8Y3kA2qBNA', 'Leo si Truk', 'belajar', '0'],
     ['XVCgDuD_QCkI7gTKU7-tpg', 'Nat Geo Kids', 'belajar', '2'],
+    ['IOO268dRFA8Gae-ksXrpvw', 'Blippi', 'belajar', '01'],
     ['5v3gjCQLFeg8eBXO7ShdpQ', 'BabyBus', 'lagu', '01'],
-    ['mPQg5UG8YpnkdeixjgwKsg', 'Domikado', 'lagu', '0']
+    ['mPQg5UG8YpnkdeixjgwKsg', 'Domikado', 'lagu', '0'],
+    ['XwsMF9YYVHiTaIDKyHV8bw', 'Baby Shark', 'lagu', '0'],
+    ['KTVJSs20FKNkhEfvGumzuw', 'Cocobi', 'lagu', '0'],
+    ['5Tg_aUYKBtpnGipTVqDDuQ', 'Baba Lili Tata', 'lagu', '01']
   ].map(function (x) { return { id: 'UC' + x[0], nama: x[1], kat: x[2], usia: x[3] }; });
 
   /* Kata yang menahan video. Dicocokkan sebagai kata utuh, bukan potongan kata. */
@@ -60,6 +69,12 @@
 
   function kanalAwal(usia) {
     return KANAL.map(function (k) { return { id: k.id, nama: k.nama, kat: k.kat, tampil: k.usia.indexOf(String(usia)) >= 0 }; });
+  }
+
+  /* Kanal bawaan yang baru ditambahkan di versi ini ikut masuk ke TV yang sudah terpasang. Pilihan lama tidak diubah. */
+  function lengkapi(kanal, usia) {
+    const ada = {}; kanal.forEach(function (k) { ada[k.id] = 1; });
+    return kanal.concat(kanalAwal(usia).filter(function (k) { return !ada[k.id]; }));
   }
 
   // ---- Judul ----
@@ -233,6 +248,6 @@
     return out.sort(function (a, b) { return b.t - a.t; }).slice(0, 200);
   }
 
-  const S = { KATEGORI, KANAL, KATA, SEMUA_KATA, USIA, JEDA, setelanAwal, kanalAwal, ratakan, kataKena, nilai, rapor, hariKe, waktuBaru, segarkan, batas, sisa, matahari, jamTidur, status, pakai, perluJeda, mulaiJeda, tambahWaktu, cobaPin, acak, kocok, pilihan, catat, uraiTautan, bacaUmpan, detikIso, gabung };
+  const S = { KATEGORI, KANAL, KATA, SEMUA_KATA, USIA, JEDA, setelanAwal, kanalAwal, lengkapi, ratakan, kataKena, nilai, rapor, hariKe, waktuBaru, segarkan, batas, sisa, matahari, jamTidur, status, pakai, perluJeda, mulaiJeda, tambahWaktu, cobaPin, acak, kocok, pilihan, catat, uraiTautan, bacaUmpan, detikIso, gabung };
   if (typeof module !== 'undefined' && module.exports) module.exports = S; else g.Inti = S;
 })(this);

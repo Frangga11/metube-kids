@@ -44,12 +44,12 @@ flowchart LR
 
 ## Materi tontonan
 
-Empat jenis yang digilir merata di "Pilihan hari ini": **iman & akhlak, cerita, belajar, lagu & gerak**. Ada 21 kanal bawaan yang otomatis disaring menurut usia. Penyusunannya 🟡 judgment berdasarkan reputasi dan jenis kanal, bukan hasil menonton seluruh isinya.
+Empat jenis yang digilir merata di "Pilihan hari ini": **iman & akhlak, cerita, belajar, lagu & gerak**. Ada 30 kanal bawaan, sama dengan daftar di KanalKu, yang otomatis disaring menurut usia. Penyusunannya 🟡 judgment berdasarkan reputasi dan jenis kanal, bukan hasil menonton seluruh isinya.
 
 | Usia | Kanal tampil | Hari biasa | Akhir pekan |
 | --- | --- | --- | --- |
-| 2-4 tahun | 16 | 30 menit | 45 menit |
-| 5-7 tahun | 15 | 60 menit | 75 menit |
+| 2-4 tahun | 25 | 30 menit | 45 menit |
+| 5-7 tahun | 22 | 60 menit | 75 menit |
 | 8 tahun ke atas | 6 | 60 menit | 90 menit |
 
 Batas usia 2-4 tahun berada di bawah anjuran WHO, yaitu paling lama 1 jam sehari dan lebih sedikit lebih baik. Angka usia lain adalah judgment dan bisa diubah.
