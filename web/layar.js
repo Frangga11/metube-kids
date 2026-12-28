@@ -374,7 +374,7 @@ const Tv0 = window.Tv0 = (function () {
     }
     if (!turun) return; disentuh = true; if (k === 'kembali') { if (!ulang) kembali(); return; } if (cur === 'putar') return tombolPutar(k);
     if (/^\d$/.test(k)) { if (cur === 'pin') angka(k); else if (cur === 'cari') { ck = ketik(ck, k, 30); hasilCari(); } return; }
-    if (/^(atas|bawah|kiri|kanan)$/.test(k)) { lepasTahan(); const t = kini(); if (ulang && t - ulangT < 70) return; ulangT = t; pindah(k, ulang); }
+    if (/^(atas|bawah|kiri|kanan)$/.test(k)) { lepasTahan(); const t = kini(); if (ulang && t - ulangT < 70) return; const cepat = ulang || t - ulangT < 300; ulangT = t; pindah(k, cepat); } // Tekanan beruntun digulir seketika, supaya fokus tidak mendahului layar.
   }
 
   // ---- Sentuhan (HP dan tablet) ----
