@@ -1,6 +1,7 @@
 #!/bin/bash
 # Semua uji: aturan (Node), server HP (Java), dan tampilan (Chromium).
 set -euo pipefail
+export TZ=Asia/Jakarta  # jam di dalam uji ditulis dalam WIB
 cd "$(dirname "$0")/.."
 python3 alat/rakit.py
 node --test uji/inti.test.js
