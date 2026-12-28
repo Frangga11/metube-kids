@@ -5,6 +5,10 @@ on:
   pull_request:
   workflow_dispatch:
     inputs:
+      apk:
+        description: Buat APK uji
+        type: boolean
+        default: false
       rilis:
         description: Buat draf rilis bertanda tangan
         type: boolean
@@ -28,8 +32,9 @@ jobs:
         if: always()
         with: { name: gambar-uji, path: build/uji }
 
-  # Setiap perubahan di main menghasilkan APK uji yang bisa diunduh langsung dari halaman Releases.
+  # APK uji hanya dibuat bila diminta: Actions, Run workflow, centang "Buat APK uji".
   apk-uji:
+    if: github.event_name == 'workflow_dispatch' && inputs.apk && github.ref == 'refs/heads/main'
     needs: uji
     runs-on: ubuntu-24.04
     permissions:
@@ -42,8 +47,7 @@ jobs:
         with: { gradle-version: '8.9' }
       - run: gradle assembleDebug -PNOMOR_UJI=${{ github.run_number }}
       - run: cp app/build/outputs/apk/debug/app-debug.apk meTube-Kids-uji.apk
-      - if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
-        env:
+      - env:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release view uji >/dev/null 2>&1 || gh release create uji --prerelease --target "$GITHUB_SHA" --title "APK uji" --notes "Versi uji terbaru dari main. Terpasang berdampingan dengan versi rilis."
