@@ -44,6 +44,13 @@
   ].map(function (x) { return { id: 'UC' + x[0], nama: x[1], kat: x[2], usia: x[3] }; });
 
   /* Kata yang menahan video. Dicocokkan sebagai kata utuh, bukan potongan kata. */
+  /* Kanal yang langsung aktif, paling banyak 10 per usia, supaya anak tidak bingung dan orang tua tetap tahu isinya. */
+  const UTAMA = [
+    ['Omar & Hana', 'Hafiz & Hafizah', 'Diva The Series', 'Bing', 'Pocoyo', 'Tayo', 'Kinderflix', 'Shimajiro', 'BabyBus', 'Domikado'],
+    ['Riko The Series', 'Nussa', 'Omar & Hana', 'Diva The Series', 'Pororo', 'Dongeng Kita', 'Riri', 'Kinderflix', 'JunyTony', 'BabyBus'],
+    ['Riko The Series', 'Nussa', 'KABI', 'Yufid Kids', 'Dongeng Kita', 'Nat Geo Kids']
+  ];
+
   const KATA = {
     seram: 'hantu,pocong,kuntilanak,tuyul,genderuwo,setan,iblis,santet,horor,horror,seram,menyeramkan,mistis,scary,creepy,spooky,ghost,jumpscare,zombie,zombi,haunted,exe,huggy wuggy,siren head,slenderman,momo',
     kekerasan: 'pembunuh,membunuh,dibunuh,bunuh,berdarah,darah,mutilasi,tembak,menembak,pistol,senapan,perang,tawuran,kill,killer,murder,blood,bloody,gun,shoot,shooting,knife,gta,free fire,pubg,mobile legends',
@@ -63,18 +70,19 @@
       versi: 1, setuju: false, siap: false, usia: 1, nama: '', pesan: '',
       biasa: 60, libur: 75, tidur: 20, bangun: 5, jeda: 20, tamat: true, urut: 3,
       tunggu: 2, maks: 45, promo: true, ketat: true, kata: [],
-      kanal: [], blokir: {}, izin: {}, gerak: true, vol: 100, cc: 0, kunci: ''
+      kanal: [], blokir: {}, izin: {}, gerak: true, vol: 100, cc: 0, kunci: '', tema: 0, sore: ''
     };
   }
 
   function kanalAwal(usia) {
-    return KANAL.map(function (k) { return { id: k.id, nama: k.nama, kat: k.kat, tampil: k.usia.indexOf(String(usia)) >= 0 }; });
+    return KANAL.map(function (k) { return { id: k.id, nama: k.nama, kat: k.kat, usia: k.usia, tampil: UTAMA[usia].indexOf(k.nama) >= 0 }; });
   }
 
   /* Kanal bawaan yang baru ditambahkan di versi ini ikut masuk ke TV yang sudah terpasang. Pilihan lama tidak diubah. */
   function lengkapi(kanal, usia) {
     const ada = {}; kanal.forEach(function (k) { ada[k.id] = 1; });
-    return kanal.concat(kanalAwal(usia).filter(function (k) { return !ada[k.id]; }));
+    let n = kanal.filter(function (k) { return k.tampil; }).length;
+    return kanal.concat(kanalAwal(usia).filter(function (k) { return !ada[k.id]; }).map(function (k) { k.tampil = k.tampil && n++ < 10; return k; }));
   }
 
   // ---- Judul ----
@@ -150,9 +158,15 @@
     const j = new Date(kini).getHours();
     return s.tidur > s.bangun ? j >= s.tidur || j < s.bangun : j >= s.tidur && j < s.bangun;
   }
+  /* Jeda sore, misalnya untuk magrib dan mengaji: '1800-1930'. */
+  function jamSore(w, s, kini) {
+    if (!/^\d{4}-\d{4}$/.test(s.sore || '') || kini < w.bebas) return false;
+    const d = new Date(kini), j = d.getHours() * 100 + d.getMinutes(); return j >= +s.sore.slice(0, 4) && j < +s.sore.slice(5);
+  }
   function status(w, s, kini) {
     if (jamTidur(w, s, kini)) return 'tidur';
-    if (sisa(w, s, kini) <= 0) return 'habis';
+    if (jamSore(w, s, kini)) return 'sore';
+    if (w.stop || sisa(w, s, kini) <= 0) return 'habis';
     if (w.jeda > kini && w.jeda - kini <= JEDA) return 'jeda';
     return 'boleh';
   }
@@ -164,7 +178,7 @@
   function tambahWaktu(w, s, menit, kini) {
     const b = batas(s, kini);
     if (b) w.tambah += menit * 60 + Math.max(0, w.pakai - b - w.tambah);
-    w.bebas = kini + menit * 60000; w.jeda = 0; w.urut = 0;
+    w.bebas = kini + menit * 60000; w.stop = 0; w.jeda = 0; w.urut = 0;
     return w;
   }
 
@@ -200,6 +214,23 @@
       });
       if (!dapat && !kat.some(function (c) { return per[c].length; })) break;
     }
+    return out;
+  }
+
+  /* Tiga contoh untuk Ruang Coba: terbaru, tengah, dan terlama. */
+  function contoh(a) { if (a.length < 4) return a.slice(); return [a[0], a[Math.floor(a.length / 2)], a[a.length - 1]]; }
+  /* Kanal yang perlu dilihat orang tua, beserta sebabnya. */
+  function tinjau(kanal, isi, s, kini) {
+    const bulan = 30 * 864e5, blok = {}, out = [];
+    Object.keys(s.blokir).forEach(function (id) { const b = s.blokir[id]; if (kini - b.t < bulan) blok[b.kanal] = (blok[b.kanal] || 0) + 1; });
+    kanal.forEach(function (k) {
+      if (k.tanya) return out.push({ k: k, sebab: 'Namanya berubah menjadi "' + k.tanya + '"' });
+      if (k.coba) return out.push({ k: k, sebab: 'Menunggu keputusan Anda di Ruang Coba' });
+      if (!k.tampil || kini - (k.abai || 0) < bulan) return;
+      if (blok[k.id] > 2) return out.push({ k: k, sebab: blok[k.id] + ' videonya Anda sembunyikan bulan ini' });
+      const a = isi(k), n = a.filter(function (v) { return /^(Ada kata|Khusus dewasa|Belum ditandai)/.test(nilai(v, k, s, kini).alasan || ''); }).length;
+      if (a.length > 9 && n / a.length >= .3) out.push({ k: k, sebab: n + ' dari ' + a.length + ' videonya ditahan saringan' });
+    });
     return out;
   }
 
@@ -248,6 +279,6 @@
     return out.sort(function (a, b) { return b.t - a.t; }).slice(0, 200);
   }
 
-  const S = { KATEGORI, KANAL, KATA, SEMUA_KATA, USIA, JEDA, setelanAwal, kanalAwal, lengkapi, ratakan, kataKena, nilai, rapor, hariKe, waktuBaru, segarkan, batas, sisa, matahari, jamTidur, status, pakai, perluJeda, mulaiJeda, tambahWaktu, cobaPin, acak, kocok, pilihan, catat, uraiTautan, bacaUmpan, detikIso, gabung };
+  const S = { KATEGORI, KANAL, KATA, SEMUA_KATA, USIA, JEDA, setelanAwal, kanalAwal, lengkapi, contoh, tinjau, jamSore, ratakan, kataKena, nilai, rapor, hariKe, waktuBaru, segarkan, batas, sisa, matahari, jamTidur, status, pakai, perluJeda, mulaiJeda, tambahWaktu, cobaPin, acak, kocok, pilihan, catat, uraiTautan, bacaUmpan, detikIso, gabung };
   if (typeof module !== 'undefined' && module.exports) module.exports = S; else g.Inti = S;
 })(this);

@@ -6,10 +6,10 @@
 
 **Matahari adalah jamnya.** Makin lama anak menonton, matahari makin turun di balik kebun teh. Saat terbenam, waktunya bermain.
 
-- **Hanya kanal pilihan Anda.** 30 kanal disiapkan menurut usia, dan bisa ditambah lewat TV atau HP.
+- **Hanya kanal pilihan Anda.** 30 kanal berlogo, paling banyak 10 langsung aktif menurut usia. Kanal tambahan masuk Ruang Coba dulu.
 - **Saringan otomatis.** Shorts, prank, konten seram, kekerasan, dan promosi ditahan sebelum sampai ke anak.
-- **Pilihan hari ini.** 12 video baru setiap hari, seimbang antara akhlak, cerita, belajar, dan lagu.
-- **Berhenti dengan tenang.** Batas waktu, jam tidur, istirahat mata, dan ajakan bermain.
+- **Pilih kanal dulu, baru video.** Anak mengenali kanal dari logonya. Ada juga Kesukaanku dan Kejutan hari ini.
+- **Berhenti dengan tenang.** Batas waktu, jam tidur, jeda magrib, istirahat mata, dan ajakan bermain.
 - **Laporan mingguan.** Lihat apa yang ditonton tanpa harus duduk mengawasi.
 - **Milik keluarga.** Tanpa akun, pelacak, atau sakelar jarak jauh.
 

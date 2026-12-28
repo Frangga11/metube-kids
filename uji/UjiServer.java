@@ -33,6 +33,15 @@ public class UjiServer {
         boolean tutup = false;
         try { minta(p, "GET", "/", null, false); } catch (IOException e) { tutup = true; }
         ok(tutup, "pintu tertutup setelah selesai");
+        java.lang.reflect.Method c = Class.forName("id.dempo.kids.Logo").getDeclaredMethod("cari", InputStream.class);
+        c.setAccessible(true);
+        StringBuilder isi = new StringBuilder();
+        for (int i = 0; i < 40000; i++) isi.append('x');
+        final byte[] hal = (isi + "<meta property=\"og:image\" content=\"https://yt3.googleusercontent.com/abcdefghijkl=s900-c-k-no-rj\">" + isi).getBytes("UTF-8");
+        ok("https://yt3.googleusercontent.com/abcdefghijkl=s240-c-k-no-rj".equals(c.invoke(null, new ByteArrayInputStream(hal) { public synchronized int read(byte[] b, int o, int n) { return super.read(b, o, Math.min(n, 777)); } })), "logo kanal ditemukan walau terpotong-potong");
+        boolean tolak = false;
+        try { c.invoke(null, new ByteArrayInputStream("<meta property=\"og:image\" content=\"https://jahat.id/a.png\">".getBytes())); } catch (java.lang.reflect.InvocationTargetException e) { tolak = true; }
+        ok(tolak, "logo dari alamat lain ditolak");
         System.exit(gagal);
     }
 }

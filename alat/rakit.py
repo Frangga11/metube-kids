@@ -13,6 +13,13 @@ IKON = dict(
     mundur=G('<path d="M18 6v12L9 12zM6 6v12" fill="currentColor"/>'), maju=G('<path d="M6 6v12l9-6zM18 6v12" fill="currentColor"/>'),
     kecil=G('<path d="M4 9.5v5h3l5 4v-13l-5 4zM16 12h5"/>'), besar=G('<path d="M4 9.5v5h3l5 4v-13l-5 4zM16 12h5M18.5 9.5v5"/>'),
     cc=G('<rect x="3" y="5.5" width="18" height="13" rx="3.5"/><path d="M7 14.5h5M15 14.5h2"/>'),
+    ringkas=G('<rect x="3.5" y="3.5" width="7.5" height="9" rx="2"/><rect x="14" y="3.5" width="6.5" height="5.5" rx="2"/><rect x="3.5" y="15.5" width="7.5" height="5" rx="2"/><rect x="14" y="12" width="6.5" height="8.5" rx="2"/>'),
+    kanal=G('<rect x="3" y="5" width="18" height="12.5" rx="3"/><path d="M8.5 21h7"/>'), waktu=G('<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3.2 2"/>'),
+    saring=G('<path d="M4 5.5h16l-6.2 7.2V19l-3.6-1.8v-4.5z"/>'), lapor=G('<path d="M5 20v-6M12 20V5M19 20v-9" stroke-width="3.4"/>'), hp=G('<rect x="7" y="2.8" width="10" height="18.4" rx="2.6"/><path d="M11 18h2"/>'),
+    lain=G('<path d="M4 7h9M18 7h2M4 17h2M11 17h9"/><circle cx="15.5" cy="7" r="2.4"/><circle cx="8.5" cy="17" r="2.4"/>'), keluar=G('<path d="M14 4.5H7.5a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2H14M11 12h9.5M17 8.5l3.5 3.5-3.5 3.5"/>'),
+    suka=G('<path d="M12 20S4 15 4 9.3A4.3 4.3 0 0 1 12 7a4.3 4.3 0 0 1 8 2.3C20 15 12 20 12 20z"/>'), sukaan=G('<path d="M12 20S4 15 4 9.3A4.3 4.3 0 0 1 12 7a4.3 4.3 0 0 1 8 2.3C20 15 12 20 12 20z" fill="currentColor"/>'),
+    kado=G('<rect x="3.5" y="8" width="17" height="4.5" rx="1.4"/><path d="M5.5 12.5V20h13v-7.5M12 8v12M12 8S7 8 7 5.4C7 3 11 3.2 12 8zM12 8s5 0 5-2.6C17 3 13 3.2 12 8z"/>'),
+    panah=G('<path d="M9 5.5l6.5 6.5L9 18.5"/>'), cek=G('<path d="M5 12.5l4.5 4.5L19 7.5" stroke-width="3"/>'), tambah=G('<path d="M12 5v14M5 12h14" stroke-width="3"/>'), stop=G('<path d="M19.5 14.5A8 8 0 0 1 9.5 4.5a8 8 0 1 0 10 10z"/>'), tanya=G('<path d="M12 4l9 15.5H3zM12 10v4M12 16.8v.1"/>'),
     mata=G('<path d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6z"/><circle cx="12" cy="12" r="2.6"/>'))
 huruf = ''.join("@font-face{font-family:'%s';font-weight:%s;src:url(data:font/woff2;base64,%s) format('woff2')}" % (n, w, base64.b64encode((W / 'huruf' / f).read_bytes()).decode())
                 for n, w, f in [('Baloo 2', 700, 'baloo2-700.woff2'), ('Lexend', 400, 'lexend-400.woff2'), ('Lexend', 600, 'lexend-600.woff2')])

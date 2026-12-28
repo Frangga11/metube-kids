@@ -36,6 +36,7 @@ import org.json.JSONObject;
 public class LayarUtama extends Activity {
     /** YouTube meminta pemutar menyebut identitas aplikasinya lewat alamat asal. */
     private static final String ASAL = "https://id.dempo.kids";
+    private static final String PENGENAL = "Mozilla/5.0 (compatible; meTubeKids)";
     private final String kunci = UUID.randomUUID().toString();
     private final ExecutorService kerja = Executors.newFixedThreadPool(4);
     private final Map<String, BlockingQueue<String>> tunggu = new ConcurrentHashMap<String, BlockingQueue<String>>();
@@ -107,11 +108,12 @@ public class LayarUtama extends Activity {
     private String jalankan(String c, final String a, final String b) throws Exception {
         if (c.equals("baca")) return simpan.getString(a, "");
         if (c.equals("tulis")) { simpan.edit().putString(a, b).apply(); return ""; }
-        if (c.equals("ambil")) {
+        if (c.equals("ambil") || c.equals("logo")) {
+            final boolean logo = c.equals("logo");
             kerja.execute(new Runnable() { public void run() {
                 boolean ok = true;
                 String t;
-                try { t = unduh(b); } catch (Exception e) { ok = false; t = String.valueOf(e.getMessage()); }
+                try { t = logo ? Logo.cari(unduhHalaman(b)) : unduh(b); } catch (Exception e) { ok = false; t = String.valueOf(e.getMessage()); }
                 js("Tv0.hasil(" + petik(a) + "," + ok + "," + petik(t) + ")");
             }});
             return "";
@@ -141,6 +143,17 @@ public class LayarUtama extends Activity {
         return s.toString();
     }
 
+    /** Halaman kanal dibaca hanya sampai logonya ketemu, supaya hemat data. */
+    private InputStream unduhHalaman(String id) throws Exception {
+        if (!id.matches("UC[A-Za-z0-9_-]{22}")) throw new IOException("kanal ditolak");
+        HttpURLConnection h = (HttpURLConnection) new URL("https://www.youtube.com/channel/" + id).openConnection();
+        h.setConnectTimeout(10000);
+        h.setReadTimeout(12000);
+        h.setRequestProperty("User-Agent", PENGENAL);
+        if (h.getResponseCode() != 200) { h.disconnect(); throw new IOException("halaman"); }
+        return h.getInputStream();
+    }
+
     /** Hanya dua alamat yang boleh dihubungi: YouTube dan API resminya. */
     private String unduh(String alamat) throws Exception {
         URL u = new URL(alamat);
@@ -151,6 +164,7 @@ public class LayarUtama extends Activity {
             h.setConnectTimeout(10000);
             h.setReadTimeout(12000);
             h.setRequestProperty("Accept-Language", "id,en;q=0.8");
+            if (!api) h.setRequestProperty("User-Agent", PENGENAL);
             if (api) { h.setRequestProperty("X-Android-Package", getPackageName()); h.setRequestProperty("X-Android-Cert", sidikApk()); }
             int r = h.getResponseCode();
             if (r != 200) throw new IOException(String.valueOf(r));

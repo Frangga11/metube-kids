@@ -61,7 +61,8 @@ function Sumber(baca, tulis, ambil, setelan) {
       return setelan().kunci ? rincian(v).then(a => a[0]) : v[0];
     });
   }
+  const logo = ids => api('channels?part=snippet&maxResults=50&id=' + ids.join(',')).then(r => { const m = {}; (r.items || []).forEach(x => { const t = x.snippet.thumbnails || {}, u = (t.medium || t.default || {}).url; if (u) m[x.id] = u; }); return m; });
   const cekKunci = k => ambil('https://www.googleapis.com/youtube/v3/videos?part=id&id=jNQXAC9IVRw&key=' + encodeURIComponent(k)).then(() => true, () => false);
-  return { muat, simpanan, kenali, video, cekKunci };
+  return { muat, simpanan, kenali, video, logo, cekKunci };
 }
 if (typeof module !== 'undefined' && module.exports) module.exports = Sumber;
