@@ -56,12 +56,13 @@ const Tv0 = window.Tv0 = (function () {
   }
   function gbrLogo(k) { const u = logoK(k.id) || (isi(k)[0] ? gbr(isi(k)[0].id) : ''); return '<span class="lg" data-l="' + esc(k.id) + '">' + (k.ik ? IK[k.ik] : esc(k.nama.charAt(0))) + (u && !k.ik ? img(u) : '') + '</span>'; }
   const judulK = n => '<b><i>' + esc(n) + '</i></b>';
-  const kartuPilih = k => '<div class="kc' + (k.tampil ? '' : ' mt') + '" data-f="kt" data-a="' + esc(k.id) + '">' + gbrLogo(k) + judulK(k.nama) + '<span class="tnd">' + IK.cek + '</span></div>';
+  const warnaK = i => ' c' + (i + Math.floor(i / 6) * 2) % 6;
+  const kartuPilih = (k, i) => '<div class="kc' + warnaK(i) + (k.tampil ? '' : ' mt') + '" data-f="kt" data-a="' + esc(k.id) + '">' + gbrLogo(k) + judulK(k.nama) + '<span class="tnd">' + IK.cek + '</span></div>';
 
   // ---- Pindah layar dan fokus ----
   let cur = '', fok = null;
   const semua = () => [].filter.call($(cur).querySelectorAll('[data-f]'), e => e.offsetWidth);
-  function layar(n) { if (cur && cur !== n) $(cur).classList.remove('on'); if (fok) fok.classList.remove('f'); if (n === 'pesan') $('tst').classList.remove('on'); cur = n; $(n).classList.add('on'); fok = null; lepasTahan(); }
+  function layar(n) { if (cur && cur !== n) $(cur).classList.remove('on'); if (fok) fok.classList.remove('f'); if (n === 'pesan') $('tst').classList.remove('on'); cur = n; document.body.setAttribute('data-l', n); $(n).classList.add('on'); fok = null; lepasTahan(); }
   function gulir(w, x, y, halus) { try { w.scrollTo({ left: x, top: y, behavior: halus && S.gerak ? 'smooth' : 'auto' }); } catch (e) { w.scrollLeft = x; w.scrollTop = y; } }
   function fokus(e, halus) {
     if (fok) fok.classList.remove('f'); fok = e || null; if (!e) return; e.classList.add('f');
@@ -106,8 +107,12 @@ const Tv0 = window.Tv0 = (function () {
   function langit() {
     waktu(); const p = I.status(W, S, kini()) === 'boleh' || I.status(W, S, kini()) === 'jeda' ? I.matahari(W, S, kini()) : 0;
     document.body.setAttribute('data-w', p > .5 ? 0 : p > .22 ? 1 : p > 0 ? 2 : 3); document.body.setAttribute('data-t', S.tema || 0); document.body.classList.toggle('diam', !S.gerak);
-    $('mth').style.transform = 'translateY(' + (p > 0 ? .6 + (1 - p) * 12.4 : 23) + 'rem)'; return p;
+    $('jlr').querySelector('i').style.width = 'calc((100% - 14.6rem) * ' + (1 - p) + ')'; $('rkt').firstChild.style.left = 'calc((100% - 7rem) * ' + (1 - p) + ')'; $('mth').style.transform = 'translateY(' + (p > 0 ? 9.2 + (1 - p) * 6 : 23) + 'rem)'; return p;
   }
+
+  // Cerita penanda waktu mengikuti pemandangan: roket pulang ke rumah, atau matahari terbenam.
+  const KISAH = [{ hampir: 'Roket hampir sampai di rumah. Sisa 5 menit lagi.', tamat: 'Roket sudah sampai di rumah. Tamatkan video ini, lalu selesai ya.', habis: 'Roket sudah sampai di rumah.', tidur: 'Roketnya sudah parkir dan tidur.' }, { hampir: 'Matahari hampir terbenam. Sisa 5 menit lagi.', tamat: 'Matahari sudah terbenam. Tamatkan video ini, lalu selesai ya.', habis: 'Matahari sudah terbenam.', tidur: 'Mataharinya sudah tidur.' }];
+  const kisah = () => KISAH[S.tema ? 1 : 0];
 
   // ---- Ubin video dan kanal ----
   const gbr = id => 'https://i.ytimg.com/vi/' + id + '/mqdefault.jpg';
@@ -135,7 +140,7 @@ const Tv0 = window.Tv0 = (function () {
     if (!S.siap) return awal(); hentikan(); if (terhalang()) return;
     langit(); $('slm').textContent = 'Mau nonton apa hari ini?'; $('psn').textContent = S.pesan || salam() + '. Pilih dulu kanalnya, ya.'; const s = I.sisa(W, S, kini()); $('ssa').textContent = s === Infinity ? '' : 'Sisa ' + menit(s);
     const K = aktif(), L = K.concat(kesukaan().q().length ? kesukaan() : [], pilihanSah().length >= 4 ? kejutan() : []);
-    const h = K.length ? '<div class="kks">' + L.map(k => '<div class="kc' + (k.ik ? ' sp' : '') + '" data-f="k" data-a="' + esc(k.id) + '">' + gbrLogo(k) + judulK(k.nama) + '</div>').join('') + '</div>' : '<p class="ksg">Belum ada kanal yang dipilih. Minta Ayah atau Bunda memilihnya dulu.<br><br>' + tbl('pinortu', 'Ayah Bunda', null, 'u') + '</p>';
+    const h = K.length ? '<div class="kks">' + L.map((k, i) => '<div class="kc' + warnaK(i) + (k.ik ? ' sp' : '') + '" data-f="k" data-a="' + esc(k.id) + '">' + gbrLogo(k) + judulK(k.nama) + '</div>').join('') + '</div>' : '<p class="ksg">Belum ada kanal yang dipilih. Minta Ayah atau Bunda memilihnya dulu.<br><br>' + tbl('pinortu', 'Ayah Bunda', null, 'u') + '</p>';
     if (tetap && cur === 'beranda' && h === isiB) return; const lama = tetap && cur === 'beranda' && fok ? [fok.getAttribute('data-f'), fok.getAttribute('data-a')] : ingat; isiB = h; $('bwh').innerHTML = h;
     if (cur !== 'beranda') layar('beranda'); fokus((lama && semua().find(e => e.getAttribute('data-f') === lama[0] && e.getAttribute('data-a') === lama[1])) || $('bwh').querySelector('[data-f]') || semua()[0]);
   }
@@ -196,8 +201,8 @@ const Tv0 = window.Tv0 = (function () {
     try { const d = pm.getVideoData(); if (main && d && d.video_id && d.video_id !== q[qi].v.id && kini() - mulaiT > 6000) { kabar('Kembali ke pilihan Ayah Bunda.'); return keluarPutar(); } } catch (e) { }
     if (uji) return; waktu(); I.pakai(W, 1); const x = q[qi]; if (++posT % 5 === 0) { simpanW(); I.catat(R, W.hari, x.v, x.k, 5, kini()); simpanPos(); langit(); }
     const st = I.status(W, S, kini()), s = I.sisa(W, S, kini());
-    if (st === 'habis' || st === 'tidur' || st === 'sore') { if (S.tamat && tamatS < 300) { if (!tamatS++) { bilah(true); nantiTutup(8000); kabar('Matahari sudah terbenam. Tamatkan video ini, lalu selesai ya.'); } } else { simpanPos(); terhalang(); } }
-    else if (s <= 300 && !sadar) { sadar = true; bilah(true); nantiTutup(8000); kabar('Matahari hampir terbenam. Sisa 5 menit lagi.'); } else if (s > 300) sadar = false;
+    if (st === 'habis' || st === 'tidur' || st === 'sore') { if (S.tamat && tamatS < 300) { if (!tamatS++) { bilah(true); nantiTutup(8000); kabar(kisah().tamat); } } else { simpanPos(); terhalang(); } }
+    else if (s <= 300 && !sadar) { sadar = true; bilah(true); nantiTutup(8000); kabar(kisah().hampir); } else if (s > 300) sadar = false;
   }
   function selesai() {
     if (uji) return qi + 1 < q.length ? mulaiVideo(qi + 1) : keluarPutar();
@@ -242,9 +247,9 @@ const Tv0 = window.Tv0 = (function () {
   function pesan(j, t, b, a) { $('psi').innerHTML = '<h1 class="jdl">' + j + '</h1><p>' + t + '</p>' + (a ? '<div class="ajk">' + esc(a) + '</div><br>' : '') + b; layar('pesan'); fokus(semua()[0]); }
   function terhalang() {
     waktu(); const st = I.status(W, S, kini()); clearInterval(jdT); if (st === 'boleh') return false; hentikan(); langit(); const o = tbl('pinortu', 'Ayah Bunda');
-    if (st === 'tidur') pesan('Waktunya tidur', S.pesan ? esc(S.pesan) : 'Mataharinya sudah tidur. Sampai besok, ya.', o);
+    if (st === 'tidur') pesan('Waktunya tidur', S.pesan ? esc(S.pesan) : kisah().tidur + ' Sampai besok, ya.', o);
     else if (st === 'sore') pesan('Istirahat dulu, ya', 'Sekarang waktunya magrib dan mengaji. Nanti kita menonton lagi.', o);
-    else if (st === 'habis') pesan('Nontonnya selesai', 'Matahari sudah terbenam. Sekarang waktunya bermain. Coba ini:', o, ajak());
+    else if (st === 'habis') pesan('Nontonnya selesai', kisah().habis + ' Sekarang waktunya bermain. Coba ini:', o, ajak());
     else { pesan('Istirahatkan mata dulu', '<span id="jds"></span>', o, ajak()); const f = () => { const d = Math.ceil((W.jeda - kini()) / 1000); if (cur !== 'pesan' || !$('jds')) return clearInterval(jdT); if (d <= 0 || d > 130) { clearInterval(jdT); W.jeda = 0; simpanW(); keluarPutar(); return; } $('jds').textContent = 'Lanjut lagi dalam ' + durasi(d) + '.'; }; f(); jdT = setInterval(f, 1000); }
     return true;
   }
@@ -273,7 +278,7 @@ const Tv0 = window.Tv0 = (function () {
     hentikan(); l = l || (S.setuju ? P.sidik ? 2 : 1 : 0);
     if (l === 1) return buatPin(() => awal(2), () => awal(S.setuju ? 0.5 : 0));
     layar('awal');
-    if (l < 1) $('aws').innerHTML = '<h1 class="jdl">Halo, Ayah Bunda</h1><p>' + NAMA + ' hanya memutar kanal yang Anda pilih. Tiga hal ini perlu Anda tahu sebelum mulai:</p><ul><li>' + IK.gembok + 'Semua pengaturan dan riwayat tersimpan di TV ini saja. Tidak ada akun, pelacak, atau iklan dari aplikasi ini.</li><li>' + IK.putar + 'Videonya diputar oleh YouTube. YouTube menerima data pemutaran dan masih bisa menampilkan iklan, sesuai ketentuannya di youtube.com/t/terms dan policies.google.com/privacy.</li><li>' + IK.mata + 'Saringan membantu, tetapi tidak sempurna. Sesekali tetaplah menonton bersama anak.</li></ul>' + tbl('setuju', 'Saya mengerti dan setuju', null, 'u') + ' &nbsp; ' + tbl('keluar', 'Keluar');
+    if (l < 1) $('aws').innerHTML = '<div class="lga">' + $('lgo').innerHTML + '</div><h1 class="jdl">Halo, Ayah Bunda</h1><p>' + NAMA + ' hanya memutar kanal yang Anda pilih. Tiga hal ini perlu Anda tahu sebelum mulai:</p><ul><li>' + IK.gembok + 'Semua pengaturan dan riwayat tersimpan di TV ini saja. Tidak ada akun, pelacak, atau iklan dari aplikasi ini.</li><li>' + IK.putar + 'Videonya diputar oleh YouTube. YouTube menerima data pemutaran dan masih bisa menampilkan iklan, sesuai ketentuannya di youtube.com/t/terms dan policies.google.com/privacy.</li><li>' + IK.mata + 'Saringan membantu, tetapi tidak sempurna. Sesekali tetaplah menonton bersama anak.</li></ul>' + tbl('setuju', 'Saya mengerti dan setuju', null, 'u') + ' &nbsp; ' + tbl('keluar', 'Keluar');
     else $('aws').innerHTML = '<h1 class="jdl">Berapa usia anak?</h1><p>Kanal dan batas waktunya langsung disiapkan. Semuanya bisa diubah nanti. Kalau anaknya lebih dari satu, pilih usia yang paling kecil.</p>' + I.USIA.map((u, i) => '<div class="us t" data-f="usia" data-a="' + i + '"><div class="jdl">' + u.nama + '</div>' + I.kanalAwal(i).filter(k => k.tampil).length + ' kanal langsung aktif<br>' + u.biasa + ' menit di hari biasa<br>' + u.libur + ' menit di akhir pekan</div>').join('');
     fokus(semua()[0]);
   }
@@ -297,10 +302,10 @@ const Tv0 = window.Tv0 = (function () {
     tunggu: ['Tunda video baru', 'Video bermasalah biasanya sudah dilaporkan orang lain lebih dulu', [[0, 'Langsung tampil'], [2, 'Tunda 2 hari'], [7, 'Tunda 7 hari']]],
     maks: ['Durasi paling panjang', 'Bekerja setelah kunci API dipasang', [[20, '20 menit'], [45, '45 menit'], [90, '1 jam 30 menit'], [0, 'Bebas']]],
     usia: ['Usia anak', 'Menyusun ulang kanal aktif dan batas waktu', I.USIA.map((u, i) => [i, u.nama])],
-    tema: ['Pemandangan', 'Latar untuk halaman anak', [[0, 'Kebun teh Gunung Dempo'], [1, 'Laut dan pulau kecil']]],
+    tema: ['Pemandangan', 'Latar untuk halaman anak', [[0, 'Luar angkasa'], [1, 'Kebun teh Gunung Dempo'], [2, 'Laut dan pulau kecil']]],
     vol: ['Suara aplikasi', 'Suara TV tetap bisa diatur dengan remote', [[40, '40'], [60, '60'], [80, '80'], [100, '100']]]
   };
-  const YA = { tamat: ['Boleh menamatkan video', 'Paling lama 5 menit setelah waktunya habis'], promo: ['Tahan promosi dan trailer', 'Termasuk unboxing dan giveaway'], ketat: ['Kanal tambahan harus bertanda anak', 'Bekerja setelah kunci API dipasang'], gerak: ['Langit bergerak', 'Matikan bila TV terasa berat'] };
+  const YA = { tamat: ['Boleh menamatkan video', 'Paling lama 5 menit setelah waktunya habis'], promo: ['Tahan promosi dan trailer', 'Termasuk unboxing dan giveaway'], ketat: ['Kanal tambahan harus bertanda anak', 'Bekerja setelah kunci API dipasang'], gerak: ['Gambar bergerak', 'Matikan bila TV terasa berat'] };
   let tab = 'ringkas', th = '', sibuk = false, asalL = null, uji = false, ujiAsal = null;
   const perlu = () => I.tinjau(S.kanal, isi, S, kini());
   const cariE = f => f && semua().find(x => x.getAttribute('data-f') === f[0] && x.getAttribute('data-a') === (f[1] == null ? null : String(f[1])));
@@ -319,8 +324,8 @@ const Tv0 = window.Tv0 = (function () {
   const namaK = id => esc((kanalId(id) || {}).nama || '');
   function minggu() { const H = R.hari || {}, a = []; for (let i = 6; i >= 0; i--) { const d = new Date(kini() - i * 864e5), h = H[I.hariKe(+d)] || { total: 0, kat: {} }; a.push({ n: ['Min', 'Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab'][d.getDay()], m: Math.round(h.total / 60), kat: h.kat }); } return a; }
   const batang = (a, tg, dasar) => { const mx = Math.max(30, Math.max.apply(0, a.map(x => x.m))); return a.map(x => { const g = Math.max(x.m ? .8 : .3, x.m / mx * tg); return '<div>' + (dasar ? '<b style="bottom:' + (dasar + g + .4) + 'rem">' + (x.m || '') + '</b>' : '') + '<i style="height:' + g + 'rem"></i><span>' + x.n + '</span></div>'; }).join(''); };
-  /* Busur matahari: letaknya di busur menunjukkan sisa waktu hari ini. */
-  function busur(p) { const s = Math.PI * p, x = 120 - 92 * Math.cos(Math.PI - s) * -1, y = 124 - 92 * Math.sin(s), t = p > 0 && p < 1 ? '<path d="M28 124A92 92 0 0 1 ' + x.toFixed(1) + ' ' + y.toFixed(1) + '" fill="none" stroke="#FFC53D" stroke-width="13" stroke-linecap="round"/>' : p >= 1 ? '<path d="M28 124A92 92 0 0 1 212 124" fill="none" stroke="#FFC53D" stroke-width="13" stroke-linecap="round"/>' : ''; return '<svg class="bsv" viewBox="0 0 240 180"><path d="M28 124A92 92 0 0 1 212 124" fill="none" stroke="#0A2F2A" stroke-width="13" stroke-linecap="round"/>' + t + (p > 0 ? '<circle cx="' + (p >= 1 ? 212 : x).toFixed(1) + '" cy="' + (p >= 1 ? 124 : y).toFixed(1) + '" r="17" fill="#FFD25E" stroke="#17504A" stroke-width="5"/>' : '') + '<path d="M0 142c50-14 90-10 130-4s70 4 110-4v46H0z" fill="#2C8F69"/><path d="M0 158c60-10 110-6 240-2v24H0z" fill="#1F7C5B"/></svg>'; }
+  /* Busur: letak titiknya menunjukkan sisa waktu hari ini. */
+  function busur(p) { const s = Math.PI * p, x = 120 - 92 * Math.cos(Math.PI - s) * -1, y = 124 - 92 * Math.sin(s), t = p > 0 && p < 1 ? '<path d="M28 124A92 92 0 0 1 ' + x.toFixed(1) + ' ' + y.toFixed(1) + '" fill="none" stroke="#FFC53D" stroke-width="13" stroke-linecap="round"/>' : p >= 1 ? '<path d="M28 124A92 92 0 0 1 212 124" fill="none" stroke="#FFC53D" stroke-width="13" stroke-linecap="round"/>' : ''; return '<svg class="bsv" viewBox="0 0 240 180"><path d="M28 124A92 92 0 0 1 212 124" fill="none" stroke="#0D1335" stroke-width="13" stroke-linecap="round"/>' + t + (p > 0 ? '<circle cx="' + (p >= 1 ? 212 : x).toFixed(1) + '" cy="' + (p >= 1 ? 124 : y).toFixed(1) + '" r="17" fill="#FFD25E" stroke="#232F6B" stroke-width="5"/>' : '') + '<path d="M0 180a190 190 0 0 1 240 0z" fill="#4CC3FF"/><path d="M52 154q26-16 54-6t44-8q20 0 34 12l-10 14q-40-8-60 0t-54 4z" fill="#8EE04E"/></svg>'; }
   const HAL = {
     ringkas: () => {
       const st = I.status(W, S, kini()), s = I.sisa(W, S, kini()), b = I.batas(S, kini()) + W.tambah, T = perlu(), a = (R.isi || [])[0], M = minggu();
@@ -425,7 +430,7 @@ const Tv0 = window.Tv0 = (function () {
       case 'sah': { const k = kanalId(a); k.asli = k.tanya; delete k.tanya; simpanS(); return usai(); } case 'abai': kanalId(a).abai = kini(); simpanS(); return usai();
       case 'hapus': buangKanal(a); return usai();
       case 'tambah': waktu(); I.tambahWaktu(W, S, +a, kini()); simpanW(); sadar = false; kabar('Ditambah ' + a + ' menit. Anak bisa menonton sekarang.'); return ortu(tab, [f, a]);
-      case 'akhiri': return lembar('Akhiri menonton hari ini?', 'Matahari langsung terbenam di layar anak. Bisa dibuka lagi dengan menambah waktu.', [['akhiri1', '', 'Ya, akhiri sekarang'], ['tutupl', '', 'Tidak jadi']]);
+      case 'akhiri': return lembar('Akhiri menonton hari ini?', 'Layar anak langsung selesai. Bisa dibuka lagi dengan menambah waktu.', [['akhiri1', '', 'Ya, akhiri sekarang'], ['tutupl', '', 'Tidak jadi']]);
       case 'akhiri1': waktu(); W.stop = 1; W.bebas = 0; simpanW(); return usai(); case 'tutupl': return tutupLembar();
       case 'vt': { const x = cariV(a); return x && lembar(esc(x.v.judul), esc(x.k.nama + ': ' + I.nilai(x.v, x.k, S, kini()).alasan) + '.', [['lihat', a, 'Tonton dulu', 'Tidak mengurangi waktu anak'], ['izin', a, 'Izinkan video ini', 'Hanya video ini, saringan tetap bekerja'], ['tutupv', a, 'Sembunyikan selamanya', '', 0, 1]]); }
       case 'vb': return lembar(esc(S.blokir[a].judul), 'Disembunyikan dari anak.', [['kembali', a, 'Kembalikan'], ['lihat', a, 'Tonton dulu']]);

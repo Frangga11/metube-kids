@@ -4,7 +4,7 @@
 
 ![Beranda](docs/beranda.png)
 
-**Matahari adalah jamnya.** Makin lama anak menonton, matahari makin turun di balik kebun teh. Saat terbenam, waktunya bermain.
+**Roket adalah jamnya.** Makin lama anak menonton, roket makin dekat ke rumah. Saat sampai, waktunya bermain.
 
 - **Hanya kanal pilihan Anda.** 30 kanal berlogo, paling banyak 10 langsung aktif menurut usia. Kanal tambahan masuk Ruang Coba dulu.
 - **Saringan otomatis.** Shorts, prank, konten seram, kekerasan, dan promosi ditahan sebelum sampai ke anak.

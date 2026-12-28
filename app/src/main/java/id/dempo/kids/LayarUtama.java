@@ -56,7 +56,7 @@ public class LayarUtama extends Activity {
             setContentView(t);
             return;
         }
-        web.setBackgroundColor(0xFF17795A);
+        web.setBackgroundColor(0xFF1D2A78);
         WebSettings s = web.getSettings();
         s.setJavaScriptEnabled(true);
         s.setDomStorageEnabled(true);

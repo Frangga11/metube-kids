@@ -24,7 +24,7 @@ IKON = dict(
 huruf = ''.join("@font-face{font-family:'%s';font-weight:%s;src:url(data:font/woff2;base64,%s) format('woff2')}" % (n, w, base64.b64encode((W / 'huruf' / f).read_bytes()).decode())
                 for n, w, f in [('Baloo 2', 700, 'baloo2-700.woff2'), ('Lexend', 400, 'lexend-400.woff2'), ('Lexend', 600, 'lexend-600.woff2')])
 h = b('index.html')
-for k, v in [('HURUF', huruf), ('GAYA', b('gaya.css')), ('MATAHARI', b('matahari.svg').strip()), ('QR', b('qrcode.js')), ('INTI', b('inti.js')), ('SUMBER', b('sumber.js')), ('LAYAR', b('layar.js')),
+for k, v in [('HURUF', huruf), ('GAYA', b('gaya.css')), ('ANGKASA', b('angkasa.html')), ('LOGO', b('logo.svg')), ('MATAHARI', b('matahari.svg').strip()), ('QR', b('qrcode.js')), ('INTI', b('inti.js')), ('SUMBER', b('sumber.js')), ('LAYAR', b('layar.js')),
              ('I_CARI', IKON['cari']), ('I_GEMBOK', IKON['gembok']), ('IKON', json.dumps(IKON)), ('NAMA', NAMA), ('VERSI', VERSI)]:
     h = h.replace('__' + k + '__', v)
 O.mkdir(parents=True, exist_ok=True)
@@ -34,9 +34,10 @@ print('halaman dirakit:', NAMA, VERSI, len(h) // 1024, 'KB')
 
 if '--ikon' in sys.argv:
     from playwright.sync_api import sync_playwright
-    M = b('matahari.svg').replace('class="tdr"', 'style="display:none"')
-    bukit = '<path fill="#6FB6A6" d="M0 350L130 330 250 306 352 238 376 244 402 232 450 270 512 296V512H0z"/><path fill="#3FA07B" d="M0 372c90-34 180-26 270-4s170 12 242-14V512H0z"/><path fill="#17795A" d="M0 432c120-34 250-30 512-6V512H0z"/><g fill="none" stroke="#5FB98A" stroke-width="7" stroke-dasharray="26 15" stroke-linecap="round"><path d="M-10 410c100-30 190-22 280-6s160 8 250-12"/><path d="M-10 462c130-30 250-28 530-8" stroke="#8ED08F"/></g>'
-    def ikon(r): return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="100%%" height="100%%"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#6CC6EE"/><stop offset=".75" stop-color="#E4F6E4"/></linearGradient><clipPath id="c"><rect width="512" height="512" rx="%d"/></clipPath></defs><g clip-path="url(#c)"><rect width="512" height="512" fill="url(#g)"/><svg x="66" y="40" width="270" height="270" viewBox="0 0 140 140">%s</svg>%s</g></svg>' % (r, M, bukit)
+    H, L = b('helm.svg'), b('logo.svg')
+    langit = lambda w, h, r=0: '<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#1A2A7A"/><stop offset=".55" stop-color="#3B3AA8"/><stop offset="1" stop-color="#8A4FC9"/></linearGradient><clipPath id="c"><rect width="%d" height="%d" rx="%d"/></clipPath></defs><g clip-path="url(#c)"><rect width="%d" height="%d" fill="url(#g)"/>' % (w, h, r, w, h)
+    bintang = lambda t: ''.join('<circle cx="%d" cy="%d" r="%s" fill="#fff"/>' % x for x in t)
+    def ikon(r): return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="100%%" height="100%%">%s%s<circle cx="256" cy="640" r="260" fill="#4CC3FF"/><path d="M60 470q90-70 170-20t150-20q60 0 90 50v60H60z" fill="#8EE04E"/><svg x="64" y="52" width="384" height="384" viewBox="-17 -17 174 174">%s</svg></g></svg>' % (langit(512, 512, r), bintang([(66, 92, 7), (120, 46, 4), (440, 78, 8), (468, 180, 4), (40, 210, 5), (400, 40, 4)]), H)
     with sync_playwright() as p:
         br = p.chromium.launch()
         def foto(html, w, t, ke, skala=1):
@@ -44,7 +45,7 @@ if '--ikon' in sys.argv:
             (A / ke).parent.mkdir(parents=True, exist_ok=True); g.screenshot(path=str(A / ke), omit_background=True); g.close()
         for d, n in [('mdpi', 48), ('hdpi', 72), ('xhdpi', 96), ('xxhdpi', 144), ('xxxhdpi', 192)]: foto('<div style="width:%dpx;height:%dpx">%s</div>' % (n, n, ikon(112)), n, n, 'app/src/main/res/drawable-%s/ikon.png' % d)
         foto('<div style="width:512px;height:512px">%s</div>' % ikon(112), 512, 512, 'docs/ikon.png')
-        ban = '<div style="position:relative;width:320px;height:180px;overflow:hidden;background:linear-gradient(#6CC6EE,#E4F6E4 80%%)"><svg style="position:absolute;left:158px;top:10px" width="78" height="78" viewBox="0 0 140 140">%s</svg><svg style="position:absolute;left:0;top:0" width="320" height="180" viewBox="0 150 512 330" preserveAspectRatio="none">%s</svg><div style="position:absolute;left:20px;top:18px;font:700 36px/36px \'Baloo 2\';color:#0E3B36">%s</div></div>' % (M, bukit, NAMA.replace(' ', '<br>'))
+        ban = '<div style="position:relative;width:320px;height:180px;overflow:hidden"><svg width="320" height="180">%s%s<circle cx="296" cy="172" r="52" fill="#6F4FD0"/><circle cx="282" cy="150" r="9" fill="#8A6BE6"/><circle cx="10" cy="160" r="34" fill="#4CC3FF"/><path d="M-20 150q30-16 60 4" stroke="#8EE04E" stroke-width="10" fill="none"/></g></svg><div style="position:absolute;left:42px;top:3px;width:236px">%s</div></div>' % (langit(320, 180), bintang([(30, 26, 1.6), (60, 70, 1), (292, 30, 1.8), (270, 84, 1), (18, 84, 1.2), (304, 96, 1.3)]), L)
         foto(ban, 320, 180, 'app/src/main/res/drawable-xhdpi/banner.png', 2)
         br.close()
     print('ikon digambar')

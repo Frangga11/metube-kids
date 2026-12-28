@@ -6,7 +6,7 @@ Saya tidak akan bertanya "bagaimana memblokir semua yang buruk?", karena daftar 
 
 1. **Izinkan sedikit, bukan melarang banyak.** Anak hanya melihat kanal yang dipilih.
 2. **Saringan bekerja tanpa ditunggui.** Orang tua cukup membaca laporan, bukan menonton semua video.
-3. **Berhenti tanpa pertengkaran.** Anak melihat matahari turun, boleh menamatkan video, lalu diajak bermain.
+3. **Berhenti tanpa pertengkaran.** Anak melihat roket pulang, boleh menamatkan video, lalu diajak bermain.
 4. **Layar mengajak kembali ke dunia nyata.** Tidak ada putar otomatis tanpa akhir.
 5. **Keluarga pemilik datanya.** Tanpa akun, pelacak, server, atau sakelar jarak jauh.
 
@@ -40,7 +40,7 @@ flowchart LR
   C -- ya --> E[Anak memilih kanal dari logonya]
   E --> V[Lalu memilih videonya] --> F[Anak menonton] --> G{Waktu masih ada?}
   G -- ya --> H[Istirahat mata tiap 20 menit] --> F
-  G -- habis --> I[Tamatkan video, matahari terbenam, ajakan bermain]
+  G -- habis --> I[Tamatkan video, roket sampai di rumah, ajakan bermain]
   F --> J[Laporan 7 hari]
 ```
 
@@ -58,13 +58,14 @@ Batas usia 2-4 tahun berada di bawah anjuran WHO, yaitu paling lama 1 jam sehari
 
 ## Tampilan
 
-- **Satu gagasan utama:** langit di atas kebun teh Gunung Dempo. Tinggi matahari = sisa waktu nonton.
-- **Warna:** kebun `#17795A`, tinta `#0E3B36`, kunyit `#FFC53D`, daun `#A9DB6B`, langit `#8FD6F2`, kabut `#EFF8F1`.
+- **Satu gagasan utama:** roket pulang ke rumah. Letak roket di jalurnya = waktu nonton yang sudah terpakai.
+- **Tokoh:** matahari astronot, dipakai di logo, ikon, dan roket.
+- **Warna:** biru malam `#14204A`, angkasa `#26309A` ke `#6A3FB5`, dan enam warna kartu: `#4CC3FF`, `#FFD23F`, `#8EE04E`, `#FF9F43`, `#FF8FB8`, `#B79CFF`.
 - **Huruf:** Baloo 2 untuk judul, Lexend untuk teks karena dirancang supaya mudah dibaca.
 - **Beranda anak:** hanya kanal, lengkap dengan logonya. Anak memilih kanal dulu, baru video.
 - **Area Ayah Bunda:** gelap dan tenang. Satu baris satu keputusan, pilihan terbuka di lembar kanan. Atas-bawah memilih, OK mengubah, Kembali mundur.
-- **Pemandangan:** kebun teh atau laut.
-- **Remote:** satu cincin kuning, bergerak tanpa jeda, tidak pernah keluar layar.
+- **Pemandangan:** luar angkasa, kebun teh, atau laut. Di dua yang terakhir, matahari terbenam menjadi penanda waktu.
+- **Remote:** satu cincin putih di semua layar, bergerak tanpa jeda, tidak pernah keluar layar.
 - **Pemutar:** bilah kendali di bawah video, tidak menutupinya.
 
 ## Susunan kode
@@ -84,6 +85,7 @@ Batas usia 2-4 tahun berada di bawah anjuran WHO, yaitu paling lama 1 jam sehari
 | Tahap | Isi | Status |
 | --- | --- | --- |
 | 0.1 | Semua fitur di atas, APK uji | Selesai dibuat, menunggu uji di TV |
-| 0.2 | Beranda berlogo, area Ayah Bunda baru, Ruang Coba, jeda magrib, Kesukaanku, tema laut | Kode selesai, APK menunggu perintah |
-| 0.3 | Perbaikan hasil uji TV, tombol pembaruan di dalam aplikasi, profil per anak | Direncanakan |
+| 0.2 | Beranda berlogo, area Ayah Bunda baru, Ruang Coba, jeda magrib, Kesukaanku | Kode selesai |
+| 0.3 | Logo baru dan tampilan luar angkasa | Kode selesai, APK menunggu perintah |
+| 0.4 | Perbaikan hasil uji TV, tombol pembaruan di dalam aplikasi, profil per anak | Direncanakan |
 | 1.0 | Rilis bertanda tangan | Setelah semua uji TV lolos |

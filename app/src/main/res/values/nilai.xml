@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="nama">meTube Kids</string>
-    <color name="kebun">#17795A</color>
+    <color name="dasar">#1D2A78</color>
     <style name="Layar" parent="@android:style/Theme.Material.NoActionBar.Fullscreen">
-        <item name="android:windowBackground">@color/kebun</item>
-        <item name="android:colorPrimaryDark">@color/kebun</item>
+        <item name="android:windowBackground">@color/dasar</item>
+        <item name="android:colorPrimaryDark">@color/dasar</item>
     </style>
 </resources>
